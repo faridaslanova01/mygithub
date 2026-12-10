@@ -318,6 +318,25 @@ h2 { margin-bottom: 0; font-size: clamp(2.4rem, 4vw, 3.8rem); }
 .skill-list { margin: 0; padding: 0; list-style: none; }
 .skill-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: .84rem; }
 .skill-mark { color: var(--brand); }
+.skill-tree { display: grid; gap: 11px; }
+.skill-tree-intro { margin: -13px 0 0; color: var(--muted); font-size: .68rem; line-height: 1.5; }
+.skill-tree-nodes { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.skill-tree-nodes::before { position: absolute; top: 20px; right: 16%; left: 16%; height: 1px; background: var(--line); content: ""; }
+.skill-node { position: relative; z-index: 1; min-width: 0; min-height: 77px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 7px 3px; border: 1px solid var(--line); color: var(--ink); background: var(--paper); cursor: pointer; font-family: var(--sans); transition: transform .28s cubic-bezier(.22, 1, .36, 1), border-color .28s ease, background-color .28s ease, box-shadow .28s ease; }
+.skill-node:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 5px 13px var(--shadow); }
+.skill-node:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skill-node.is-active { border-color: var(--brand); background: var(--white); box-shadow: 0 5px 14px var(--shadow); }
+.skill-node.is-unlocked .skill-node-icon { color: var(--accent-ink); background: var(--accent-soft); }
+.skill-node-icon { width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); background: var(--white); font-size: .8rem; transition: color .28s ease, background-color .28s ease, transform .35s cubic-bezier(.22, 1, .36, 1); }
+.skill-node.is-active .skill-node-icon { transform: scale(1.08); }
+.skill-node-name { font-size: .64rem; font-weight: 700; }
+.skill-node-state { color: var(--muted); font-size: .49rem; line-height: 1.2; text-align: center; }
+.skill-tree-detail { min-height: 61px; padding: 9px 10px; border-left: 2px solid var(--accent); background: var(--white); }
+.skill-tree-detail-label { color: var(--brand); font-size: .53rem; font-weight: 700; letter-spacing: .07em; }
+.skill-tree-detail p { margin: 3px 0 0; color: var(--muted-strong); font-size: .66rem; line-height: 1.45; }
+.skill-tree-progress { display: grid; gap: 5px; color: var(--muted); font-size: .55rem; font-weight: 700; }
+.skill-tree-progress-track { height: 5px; overflow: hidden; border-radius: 5px; background: var(--line); }
+.skill-tree-progress-track > span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--accent); transition: width .55s cubic-bezier(.22, 1, .36, 1); }
 .activity-entry { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 19px; }
 .activity-icon { width: 25px; height: 25px; display: grid; flex: 0 0 25px; place-items: center; color: var(--brand); background: var(--activity-bg); font-size: .85rem; }
 .about-cta { padding: 75px 0 87px; color: var(--footer-ink); background: var(--brand-deep); }

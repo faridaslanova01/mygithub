@@ -17,6 +17,7 @@
   <script src="game-progress.js" defer></script>
   <script src="about-game.js" defer></script>
   <script src="about-discovery.js" defer></script>
+  <script src="about-skill-tree.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -139,17 +140,35 @@
           <span class="block-index">03</span>
           <p class="about-chapter-label">CHAPTER 04 <span data-chapter-status>Undiscovered · 5 XP</span></p>
           <h3>How I learn</h3>
-          <div class="activity-entry">
-            <span class="activity-icon" aria-hidden="true">✳</span>
-            <div><h4>Stay curious</h4><p>Ask questions and stay open to new ideas.</p></div>
-          </div>
-          <div class="activity-entry">
-            <span class="activity-icon" aria-hidden="true">↗</span>
-            <div><h4>Make and iterate</h4><p>Learn by experimenting and improving.</p></div>
-          </div>
-          <div class="activity-entry">
-            <span class="activity-icon" aria-hidden="true">＋</span>
-            <div><h4>Work together</h4><p>Share ideas and solve problems as a team.</p></div>
+          <div class="skill-tree" data-skill-tree>
+            <p class="skill-tree-intro">Choose a profile node to explore how I learn. Unlock each one once for 5 XP.</p>
+            <div class="skill-tree-nodes" role="group" aria-label="Explore profile skills">
+              <button class="skill-node" type="button" data-skill-node="curiosity" data-skill-title="Stay curious" data-skill-description="I like asking questions and staying open to new ideas." aria-pressed="false">
+                <span class="skill-node-icon" aria-hidden="true">✳</span>
+                <span class="skill-node-name">Curiosity</span>
+                <span class="skill-node-state">Locked · 5 XP</span>
+              </button>
+              <button class="skill-node" type="button" data-skill-node="making" data-skill-title="Make and iterate" data-skill-description="I learn by experimenting, testing an idea, and improving it." aria-pressed="false">
+                <span class="skill-node-icon" aria-hidden="true">↗</span>
+                <span class="skill-node-name">Making</span>
+                <span class="skill-node-state">Locked · 5 XP</span>
+              </button>
+              <button class="skill-node" type="button" data-skill-node="teamwork" data-skill-title="Work together" data-skill-description="I value sharing ideas and solving problems as a team." aria-pressed="false">
+                <span class="skill-node-icon" aria-hidden="true">＋</span>
+                <span class="skill-node-name">Teamwork</span>
+                <span class="skill-node-state">Locked · 5 XP</span>
+              </button>
+            </div>
+            <div class="skill-tree-detail" aria-live="polite">
+              <span class="skill-tree-detail-label" data-skill-detail-title>PROFILE NODE</span>
+              <p data-skill-detail-copy>Choose any node to reveal a little more about my approach.</p>
+            </div>
+            <div class="skill-tree-progress">
+              <span data-skill-progress-text>0 / 3 unlocked · 0 / 15 XP</span>
+              <span class="skill-tree-progress-track" role="progressbar" aria-label="Profile nodes unlocked" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+                <span data-skill-progress-fill></span>
+              </span>
+            </div>
           </div>
         </article>
       </div>
