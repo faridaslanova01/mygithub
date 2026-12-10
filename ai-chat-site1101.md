@@ -1,8 +1,10 @@
-# AI Chat Log
+# SITE 1101 Portfolio — Unified AI Chat Log
 
-_Exported from VS Code Chat Log_
+_Chronological archive combining the initial VS Code chat and the later portfolio-development chat. Original messages and tool output are retained; section headings mark the source-conversation boundary._
 
 ---
+
+## 1. Initial portfolio creation and Git setup
 
 **User**
 
@@ -219,6 +221,8 @@ I’ll run the exact push command from the project directory and report Git’s 
 
 
 I ran `git push -u origin main`, but the terminal returned no output, so I can’t confirm whether GitHub accepted the push.
+
+## 2. Portfolio design, interactivity, and game development
 
 User: fix the pages layout,in footer we have an icon of github which looks very strange. also make design adaptable for phones.
 
