@@ -16,6 +16,7 @@
   <script src="wheel-smoothing.js" defer></script>
   <script src="game-progress.js" defer></script>
   <script src="about-game.js" defer></script>
+  <script src="about-discovery.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -47,6 +48,19 @@
       <p class="eyebrow"><span class="status-dot"></span> THE PERSON BEHIND THE PROJECTS</p>
       <h1>A little context.<br><em>A lot of curiosity.</em></h1>
       <p class="page-lede">I’m a learner, builder, and teammate. This is where my interests, experiences, and next steps come together.</p>
+      <div class="about-quest" data-about-quest>
+        <div class="about-quest-copy">
+          <p class="eyebrow">ABOUT QUEST <span aria-hidden="true">/</span> 20 XP</p>
+          <p>Explore four chapters as you scroll. Each one rewards XP once.</p>
+        </div>
+        <div class="about-quest-progress">
+          <span class="about-quest-count" data-about-progress>0 / 4 found</span>
+          <div class="about-quest-track" role="progressbar" aria-label="About chapters discovered" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
+            <span data-about-progress-fill></span>
+          </div>
+          <span class="about-quest-message" data-about-message aria-live="polite">Find the chapters as you scroll.</span>
+        </div>
+      </div>
       <div class="about-stamp" aria-hidden="true">ALWAYS<br>LEARNING <span>✳</span></div>
     </section>
 
@@ -81,7 +95,8 @@
             <p class="flight-help" id="flight-help">Tap the field or Flap. Keyboard: focus the game, then press Space or ↑.</p>
           </section>
         </aside>
-        <div class="story-copy">
+        <div class="story-copy" data-about-chapter="story" data-chapter-label="My story">
+          <p class="about-chapter-label">CHAPTER 01 <span data-chapter-status>Undiscovered · 5 XP</span></p>
           <h2>Learning feels best when I can <em>make something with it.</em></h2>
           <p>Whether I’m exploring code, working with a team, or taking on a new challenge, I like to stay curious and keep improving. I’m interested in the way thoughtful ideas become practical, useful things.</p>
           <p>I’m especially interested in small interactive experiences that make a page feel welcoming. This portfolio is one way I’m putting that curiosity into practice.</p>
@@ -98,8 +113,9 @@
         <p class="section-aside">A snapshot of the subjects, skills, and experiences I’m growing.</p>
       </div>
       <div class="credentials-grid">
-        <article class="credential-block education-block">
+        <article class="credential-block education-block" data-about-chapter="education" data-chapter-label="Education">
           <span class="block-index">01</span>
+          <p class="about-chapter-label">CHAPTER 02 <span data-chapter-status>Undiscovered · 5 XP</span></p>
           <h3>Education</h3>
           <div class="timeline-entry">
             <span class="timeline-dot"></span>
@@ -108,8 +124,9 @@
             <p>Building skills through school, independent practice, and hands-on projects.</p>
           </div>
         </article>
-        <article class="credential-block skills-block">
+        <article class="credential-block skills-block" data-about-chapter="skills" data-chapter-label="Skills">
           <span class="block-index">02</span>
+          <p class="about-chapter-label">CHAPTER 03 <span data-chapter-status>Undiscovered · 5 XP</span></p>
           <h3>Skills</h3>
           <p class="block-lede">A few tools and strengths I’m developing.</p>
           <ul class="skill-list">
@@ -118,8 +135,9 @@
             <li><span>Teamwork &amp; communication</span><span class="skill-mark">↗</span></li>
           </ul>
         </article>
-        <article class="credential-block experience-block">
+        <article class="credential-block experience-block" data-about-chapter="approach" data-chapter-label="How I learn">
           <span class="block-index">03</span>
+          <p class="about-chapter-label">CHAPTER 04 <span data-chapter-status>Undiscovered · 5 XP</span></p>
           <h3>How I learn</h3>
           <div class="activity-entry">
             <span class="activity-icon" aria-hidden="true">✳</span>
