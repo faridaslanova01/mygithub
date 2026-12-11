@@ -2,8 +2,7 @@
   const tree = document.querySelector("[data-skill-tree]");
   if (!tree) return;
 
-  const storageKey = "farida-about-skill-nodes";
-  const rewardPerNode = 5;
+  const storageKey = "farida-about-profile-explored";
   const nodes = Array.from(tree.querySelectorAll("[data-skill-node]"));
   const progressText = tree.querySelector("[data-skill-progress-text]");
   const progressBar = tree.querySelector(".skill-tree-progress-track");
@@ -24,7 +23,7 @@
 
   function renderProgress() {
     const count = unlocked.size;
-    progressText.textContent = `${count} / ${nodes.length} unlocked · ${count * rewardPerNode} / ${nodes.length * rewardPerNode} XP`;
+    progressText.textContent = `${count} / ${nodes.length} topics explored`;
     progressBar.setAttribute("aria-valuemax", String(nodes.length));
     progressBar.setAttribute("aria-valuenow", String(count));
     progressFill.style.width = `${(count / nodes.length) * 100}%`;
@@ -32,9 +31,7 @@
     nodes.forEach((node) => {
       const isUnlocked = unlocked.has(node.dataset.skillNode);
       node.classList.toggle("is-unlocked", isUnlocked);
-      node.querySelector(".skill-node-state").textContent = isUnlocked
-        ? "Unlocked ✓"
-        : `Locked · ${rewardPerNode} XP`;
+      node.querySelector(".skill-node-state").textContent = isUnlocked ? "Explored ✓" : "Explore";
     });
   }
 
@@ -55,7 +52,6 @@
 
     unlocked.add(id);
     renderProgress();
-    detailCopy.textContent = `${node.dataset.skillDescription} +${rewardPerNode} XP`;
 
     try {
       window.localStorage.setItem(storageKey, JSON.stringify(Array.from(unlocked)));
@@ -63,14 +59,13 @@
       console.warn("Could not save About skill nodes.", error);
     }
 
-    document.dispatchEvent(new CustomEvent("portfolio:xp", { detail: { amount: rewardPerNode } }));
   }
 
   nodes.forEach((node) => node.addEventListener("click", () => activateNode(node)));
   renderProgress();
 
   if (unlocked.size === nodes.length) {
-    detailTitle.textContent = "PROFILE COMPLETE";
-    detailCopy.textContent = "All three profile nodes are unlocked. Choose one to revisit its details.";
+    detailTitle.textContent = "PROFILE EXPLORED";
+    detailCopy.textContent = "You have explored all three topics. Select one to read it again.";
   }
 })();

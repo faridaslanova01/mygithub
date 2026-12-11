@@ -3,20 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Farida Aslanova’s interests, developing skills, and approach to learning.">
+  <meta name="description" content="Farida Aslanova studies IT at ADA University in Baku, Azerbaijan.">
   <title>About | Farida Aslanova</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <script src="theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="cursor.js" defer></script>
-  <script src="scroll-reveal.js" defer></script>
-  <script src="wheel-smoothing.js" defer></script>
-  <script src="game-progress.js" defer></script>
-  <script src="about-game.js" defer></script>
-  <script src="about-discovery.js" defer></script>
   <script src="about-skill-tree.js" defer></script>
 </head>
 <body>
@@ -28,155 +20,105 @@
         <a class="nav-link is-current" href="about.html" aria-current="page">About</a>
         <a class="nav-link" href="projects.html">Projects</a>
       </div>
-      <div class="game-hud" aria-label="Player progress">
-        <span class="game-level">LV <output id="arcade-level">1</output></span>
-        <span class="game-xp"><output id="arcade-xp">0</output> XP</span>
-        <span class="game-progress-track" role="progressbar" aria-label="Progress to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="arcade-progress"></span></span>
-        <span class="visually-hidden" id="arcade-level-announcement" aria-live="polite"></span>
-      </div>
       <a class="nav-contact" href="mailto:faridaslanova01@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
-      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
-        <span class="theme-toggle-icons" aria-hidden="true">
-          <svg class="theme-icon-moon" viewBox="0 0 24 24"><path d="M20.2 15.9A8.3 8.3 0 0 1 8.1 3.8 8.4 8.4 0 1 0 20.2 15.9Z"/></svg>
-          <svg class="theme-icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-        </span>
-      </button>
     </nav>
   </header>
 
   <main>
     <section class="page-intro shell">
-      <p class="eyebrow"><span class="status-dot"></span> THE PERSON BEHIND THE PROJECTS</p>
-      <h1>A little context.<br><em>A lot of curiosity.</em></h1>
-      <p class="page-lede">I’m a learner, builder, and teammate. This is where my interests, experiences, and next steps come together.</p>
-      <div class="about-quest" data-about-quest>
-        <div class="about-quest-copy">
-          <p class="eyebrow">ABOUT QUEST <span aria-hidden="true">/</span> 20 XP</p>
-          <p>Explore four chapters as you scroll. Each one rewards XP once.</p>
-        </div>
-        <div class="about-quest-progress">
-          <span class="about-quest-count" data-about-progress>0 / 4 found</span>
-          <div class="about-quest-track" role="progressbar" aria-label="About chapters discovered" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
-            <span data-about-progress-fill></span>
-          </div>
-          <span class="about-quest-message" data-about-message aria-live="polite">Find the chapters as you scroll.</span>
-        </div>
-      </div>
-      <div class="about-stamp" aria-hidden="true">ALWAYS<br>LEARNING <span>✳</span></div>
+      <p class="eyebrow"><span class="status-dot"></span> ABOUT ME</p>
+      <h1>IT student<br><em>at ADA University.</em></h1>
+      <p class="page-lede">I study IT at ADA University in Baku, Azerbaijan.</p>
+      <p class="about-todo"><strong>TODO:</strong> Add my year of study.</p>
     </section>
 
-    <section class="about-story section-band">
-      <div class="shell story-grid">
-        <aside class="about-aside">
-          <p class="eyebrow">A NOTE ABOUT ME</p>
-          <section class="flight-card" aria-labelledby="flight-title">
-            <p class="eyebrow">SIDE QUEST / 03</p>
-            <h3 id="flight-title">Little flight</h3>
-            <p class="flight-description">Guide a paper plane through the open gates. Each gate earns 5 XP.</p>
-            <div class="flight-stage">
-              <canvas
-                id="flight-canvas"
-                width="600"
-                height="360"
-                tabindex="0"
-                role="img"
-                aria-label="Interactive paper-plane game. Pass through the gates to score. Use Space or Arrow Up to flap."
-                aria-describedby="flight-help"
-              ></canvas>
-              <div class="flight-overlay" id="flight-overlay" aria-live="polite">
-                <strong id="flight-message">Ready for a quick flight?</strong>
-                <span id="flight-submessage">Start below, then tap the field to flap.</span>
-              </div>
-            </div>
-            <div class="flight-controls">
-              <button class="button button-dark flight-start" id="flight-start" type="button">Start flight</button>
-              <button class="button button-accent flight-flap" id="flight-flap" type="button" disabled>Flap</button>
-              <div class="flight-score"><span>Score</span><output id="flight-score" aria-live="polite">0</output></div>
-            </div>
-            <p class="flight-help" id="flight-help">Tap the field or Flap. Keyboard: focus the game, then press Space or ↑.</p>
-          </section>
-        </aside>
-        <div class="story-copy" data-about-chapter="story" data-chapter-label="My story">
-          <p class="about-chapter-label">CHAPTER 01 <span data-chapter-status>Undiscovered · 5 XP</span></p>
-          <h2>Learning feels best when I can <em>make something with it.</em></h2>
-          <p>Whether I’m exploring code, working with a team, or taking on a new challenge, I like to stay curious and keep improving. I’m interested in the way thoughtful ideas become practical, useful things.</p>
-          <p>I’m especially interested in small interactive experiences that make a page feel welcoming. This portfolio is one way I’m putting that curiosity into practice.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="credentials shell">
+    <section class="credentials shell" aria-labelledby="about-facts-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">WHAT I’M BUILDING ON</p>
-          <h2>My learning <em>so far.</em></h2>
+          <p class="eyebrow">MY BACKGROUND</p>
+          <h2 id="about-facts-title">A few things <em>about me.</em></h2>
         </div>
-        <p class="section-aside">A snapshot of the subjects, skills, and experiences I’m growing.</p>
       </div>
-      <div class="credentials-grid">
-        <article class="credential-block education-block" data-about-chapter="education" data-chapter-label="Education">
-          <span class="block-index">01</span>
-          <p class="about-chapter-label">CHAPTER 02 <span data-chapter-status>Undiscovered · 5 XP</span></p>
+      <div class="credentials-grid profile-grid">
+        <article class="profile-card">
+          <span class="profile-index">01</span>
           <h3>Education</h3>
-          <div class="timeline-entry">
-            <span class="timeline-dot"></span>
-            <p class="entry-date">CURRENT FOCUS</p>
-            <h4>Learning by making</h4>
-            <p>Building skills through school, independent practice, and hands-on projects.</p>
-          </div>
+          <p>I study IT at ADA University in Baku, Azerbaijan.</p>
+          <p class="about-todo"><strong>TODO:</strong> Year of study.</p>
         </article>
-        <article class="credential-block skills-block" data-about-chapter="skills" data-chapter-label="Skills">
-          <span class="block-index">02</span>
-          <p class="about-chapter-label">CHAPTER 03 <span data-chapter-status>Undiscovered · 5 XP</span></p>
-          <h3>Skills</h3>
-          <p class="block-lede">A few tools and strengths I’m developing.</p>
+        <article class="profile-card">
+          <span class="profile-index">02</span>
+          <h3>Technical skills</h3>
           <ul class="skill-list">
-            <li><span>HTML &amp; CSS</span><span class="skill-mark">↗</span></li>
-            <li><span>Creative problem-solving</span><span class="skill-mark">↗</span></li>
-            <li><span>Teamwork &amp; communication</span><span class="skill-mark">↗</span></li>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
           </ul>
         </article>
-        <article class="credential-block experience-block" data-about-chapter="approach" data-chapter-label="How I learn">
-          <span class="block-index">03</span>
-          <p class="about-chapter-label">CHAPTER 04 <span data-chapter-status>Undiscovered · 5 XP</span></p>
-          <h3>How I learn</h3>
-          <div class="skill-tree" data-skill-tree>
-            <p class="skill-tree-intro">Choose a profile node to explore how I learn. Unlock each one once for 5 XP.</p>
-            <div class="skill-tree-nodes" role="group" aria-label="Explore profile skills">
-              <button class="skill-node" type="button" data-skill-node="curiosity" data-skill-title="Stay curious" data-skill-description="I like asking questions and staying open to new ideas." aria-pressed="false">
-                <span class="skill-node-icon" aria-hidden="true">✳</span>
-                <span class="skill-node-name">Curiosity</span>
-                <span class="skill-node-state">Locked · 5 XP</span>
-              </button>
-              <button class="skill-node" type="button" data-skill-node="making" data-skill-title="Make and iterate" data-skill-description="I learn by experimenting, testing an idea, and improving it." aria-pressed="false">
-                <span class="skill-node-icon" aria-hidden="true">↗</span>
-                <span class="skill-node-name">Making</span>
-                <span class="skill-node-state">Locked · 5 XP</span>
-              </button>
-              <button class="skill-node" type="button" data-skill-node="teamwork" data-skill-title="Work together" data-skill-description="I value sharing ideas and solving problems as a team." aria-pressed="false">
-                <span class="skill-node-icon" aria-hidden="true">＋</span>
-                <span class="skill-node-name">Teamwork</span>
-                <span class="skill-node-state">Locked · 5 XP</span>
-              </button>
-            </div>
-            <div class="skill-tree-detail" aria-live="polite">
-              <span class="skill-tree-detail-label" data-skill-detail-title>PROFILE NODE</span>
-              <p data-skill-detail-copy>Choose any node to reveal a little more about my approach.</p>
-            </div>
-            <div class="skill-tree-progress">
-              <span data-skill-progress-text>0 / 3 unlocked · 0 / 15 XP</span>
-              <span class="skill-tree-progress-track" role="progressbar" aria-label="Profile nodes unlocked" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
-                <span data-skill-progress-fill></span>
-              </span>
-            </div>
-          </div>
+        <article class="profile-card">
+          <span class="profile-index">03</span>
+          <h3>Interests</h3>
+          <p>I like math and physics, especially problem solving.</p>
         </article>
+        <article class="profile-card">
+          <span class="profile-index">04</span>
+          <h3>Volunteering</h3>
+          <p>I am an official volunteer of the ADA Volunteers Movement.</p>
+          <p>Formula 1 volunteer — <strong>TODO:</strong> year and role.</p>
+          <p><strong>TODO:</strong> Other volunteering.</p>
+        </article>
+        <article class="profile-card">
+          <span class="profile-index">05</span>
+          <h3>Other activities</h3>
+          <p><strong>TODO:</strong> Add other activities.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="profile-explorer section-band" aria-labelledby="profile-explorer-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">INTERACTIVE PROFILE</p>
+            <h2 id="profile-explorer-title">Explore my <em>profile.</em></h2>
+          </div>
+          <p class="section-aside">Select a topic to reveal the details. Your explored topics are saved on this device.</p>
+        </div>
+        <div class="skill-tree" data-skill-tree>
+          <div class="skill-tree-nodes" role="group" aria-label="Explore profile topics">
+            <button class="skill-node" type="button" data-skill-node="education" data-skill-title="Education" data-skill-description="I study IT at ADA University in Baku, Azerbaijan. Year of study: TODO." aria-pressed="false">
+              <span class="skill-node-icon" aria-hidden="true">01</span>
+              <span class="skill-node-name">Education</span>
+              <span class="skill-node-state">Explore</span>
+            </button>
+            <button class="skill-node" type="button" data-skill-node="skills" data-skill-title="Technical skills" data-skill-description="The technical skills I have listed are HTML, CSS, and JavaScript." aria-pressed="false">
+              <span class="skill-node-icon" aria-hidden="true">02</span>
+              <span class="skill-node-name">Skills</span>
+              <span class="skill-node-state">Explore</span>
+            </button>
+            <button class="skill-node" type="button" data-skill-node="interests" data-skill-title="Interests" data-skill-description="I like math and physics, especially problem solving." aria-pressed="false">
+              <span class="skill-node-icon" aria-hidden="true">03</span>
+              <span class="skill-node-name">Interests</span>
+              <span class="skill-node-state">Explore</span>
+            </button>
+          </div>
+          <div class="skill-tree-detail" aria-live="polite">
+            <span class="skill-tree-detail-label" data-skill-detail-title>CHOOSE A TOPIC</span>
+            <p data-skill-detail-copy>Select a profile topic to read more.</p>
+          </div>
+          <div class="skill-tree-progress">
+            <span data-skill-progress-text>0 / 3 topics explored</span>
+            <span class="skill-tree-progress-track" role="progressbar" aria-label="Profile topics explored" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+              <span data-skill-progress-fill></span>
+            </span>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="about-cta">
       <div class="shell about-cta-inner">
-        <p class="eyebrow">THE STORY IS STILL UNFOLDING</p>
+        <p class="eyebrow">MY PROJECTS</p>
         <h2>See what I’ve<br><em>been working on.</em></h2>
         <a class="button button-dark" href="projects.html">Browse projects <span aria-hidden="true">↗</span></a>
       </div>
@@ -188,7 +130,7 @@
       <a class="wordmark footer-mark" href="index.html" aria-label="Farida Aslanova home">FA<span>.</span></a>
       <p>Built by passion <span aria-hidden="true">✳</span> <span id="year">2026</span></p>
       <a class="github-link" href="https://github.com/faridaslanova01/mygithub" target="_blank" rel="noreferrer" aria-label="Visit my GitHub repository">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 1.71 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.61 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.53.23 2.67.11 2.95.71.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.52.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 .1.75 2.4 3.19 1.71.1-.73.39-1.23.7-1.52-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.71.78 1.14 1.77 1.14 2.99 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
       </a>
     </div>
   </footer>

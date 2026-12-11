@@ -5,19 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A selection of my coding, Hour of Code, and Robotics projects.">
   <title>Projects | Farida Aslanova</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <script src="theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="cursor.js" defer></script>
-  <script src="scroll-reveal.js" defer></script>
-  <script src="wheel-smoothing.js" defer></script>
-  <script src="game-progress.js" defer></script>
-  <script src="signal-sprint.js" defer></script>
-  <script src="memory-game.js" defer></script>
-  <script src="code-breaker.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -28,19 +19,7 @@
         <a class="nav-link" href="about.html">About</a>
         <a class="nav-link is-current" href="projects.html" aria-current="page">Projects</a>
       </div>
-      <div class="game-hud" aria-label="Player progress">
-        <span class="game-level">LV <output id="arcade-level">1</output></span>
-        <span class="game-xp"><output id="arcade-xp">0</output> XP</span>
-        <span class="game-progress-track" role="progressbar" aria-label="Progress to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="arcade-progress"></span></span>
-        <span class="visually-hidden" id="arcade-level-announcement" aria-live="polite"></span>
-      </div>
       <a class="nav-contact" href="mailto:faridaslanova01@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
-      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
-        <span class="theme-toggle-icons" aria-hidden="true">
-          <svg class="theme-icon-moon" viewBox="0 0 24 24"><path d="M20.2 15.9A8.3 8.3 0 0 1 8.1 3.8 8.4 8.4 0 1 0 20.2 15.9Z"/></svg>
-          <svg class="theme-icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-        </span>
-      </button>
     </nav>
   </header>
 
@@ -96,55 +75,6 @@
           </div>
         </article>
 
-      </div>
-    </section>
-
-    <section class="project-arcade" aria-labelledby="arcade-title">
-      <div class="shell">
-        <div class="arcade-heading">
-          <div>
-            <p class="eyebrow">ARCADE / CHALLENGE ROOM</p>
-            <h2 id="arcade-title">Pick a side <em>quest.</em></h2>
-          </div>
-          <p class="arcade-note">Crack the code. Your XP carries across the whole site.</p>
-        </div>
-        
-
-        <article class="codebreaker-quest" id="codebreaker-quest" aria-labelledby="codebreaker-title">
-          <div class="codebreaker-intro">
-            <p class="eyebrow">SIDE QUEST / 06</p>
-            <h3 id="codebreaker-title">Crack the code</h3>
-            <p>Find the hidden three-symbol code in six tries. A solved code earns 10 XP.</p>
-          </div>
-          <div class="codebreaker-game">
-            <div class="codebreaker-play">
-              <div class="codebreaker-slots" id="codebreaker-slots" role="group" aria-label="Your current three-symbol guess">
-                <span class="codebreaker-slot" data-slot="0">?</span>
-                <span class="codebreaker-slot" data-slot="1">?</span>
-                <span class="codebreaker-slot" data-slot="2">?</span>
-              </div>
-              <div class="codebreaker-keypad" id="codebreaker-keypad" role="group" aria-label="Choose a code symbol">
-                <button class="code-symbol" type="button" data-symbol="triangle" aria-label="Choose triangle">▲</button>
-                <button class="code-symbol" type="button" data-symbol="circle" aria-label="Choose circle">●</button>
-                <button class="code-symbol" type="button" data-symbol="square" aria-label="Choose square">■</button>
-                <button class="code-symbol" type="button" data-symbol="diamond" aria-label="Choose diamond">◆</button>
-              </div>
-              <div class="codebreaker-actions">
-                <button class="button button-accent codebreaker-undo" id="codebreaker-undo" type="button" disabled>Undo</button>
-                <button class="button button-dark codebreaker-submit" id="codebreaker-submit" type="button" disabled>Check code</button>
-              </div>
-            </div>
-            <aside class="codebreaker-status">
-              <p class="codebreaker-message" id="codebreaker-message" role="status" aria-live="polite">Choose three different symbols to build your guess.</p>
-              <div class="codebreaker-stats">
-                <span>Attempts <output id="codebreaker-attempts">0 / 6</output></span>
-                <span>Codes cracked <output id="codebreaker-wins">0</output></span>
-              </div>
-              <ol class="codebreaker-history" id="codebreaker-history" aria-label="Previous guesses"></ol>
-              <button class="button button-dark codebreaker-reset" id="codebreaker-reset" type="button">New code</button>
-            </aside>
-          </div>
-        </article>
       </div>
     </section>
 
