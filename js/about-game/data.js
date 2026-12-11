@@ -45,7 +45,7 @@ export const checkpoints = [
   {
     id: "formula-one",
     title: "Formula 1 volunteering",
-    text: "Formula 1 volunteer — TODO: add year and role.",
+    text: "I volunteered at Formula 1 from 24 to 26 September 2026.",
     position: 33,
   },
   {
