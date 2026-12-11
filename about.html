@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/about-game.css">
   <script src="about-skill-tree.js" defer></script>
 </head>
 <body>
@@ -116,6 +117,83 @@
       </div>
     </section>
 
+    <section class="fira-story section-band" data-fira-story hidden aria-labelledby="fira-story-heading">
+      <div class="shell">
+        <div class="section-heading fira-story-heading">
+          <div>
+            <p class="eyebrow" data-story-kicker></p>
+            <h2 id="fira-story-heading" data-story-heading></h2>
+          </div>
+          <p class="fira-story-intro" data-story-intro></p>
+        </div>
+
+        <div class="fira-game-layout">
+          <div class="fira-game-play" id="fira-game-view" data-game-view>
+            <div class="fira-game-hud">
+              <div class="fira-score">
+                <span data-score-label></span>
+                <strong data-score-value></strong>
+                <span data-score-total></span>
+              </div>
+              <div class="fira-progress">
+                <div class="fira-progress-copy">
+                  <span data-progress-label></span>
+                  <span data-progress-count></span>
+                </div>
+                <div class="fira-progress-track" data-progress-bar role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+                  <span data-progress-fill></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="fira-stage" data-stage role="group" tabindex="0">
+              <div class="fira-path" aria-hidden="true"></div>
+              <ol class="fira-checkpoints" data-checkpoints></ol>
+              <div class="fira-fish-layer" data-fish-container aria-hidden="true"></div>
+              <span class="fira-cat" data-cat aria-hidden="true"></span>
+            </div>
+
+            <div class="fira-controls" role="group" data-controls>
+              <button class="fira-control" type="button" data-move-left></button>
+              <button class="fira-control" type="button" data-move-right></button>
+            </div>
+            <p class="fira-instructions" data-instructions></p>
+            <p class="visually-hidden" data-live-status aria-live="polite" aria-atomic="true"></p>
+          </div>
+
+          <div class="fira-story-text" id="fira-story-text" data-text-view hidden>
+            <h3 data-text-heading tabindex="-1"></h3>
+            <p data-text-intro></p>
+            <ol data-text-checkpoints></ol>
+          </div>
+        </div>
+
+        <div class="fira-story-actions">
+          <button class="fira-text-toggle" type="button" data-text-toggle aria-controls="fira-game-view fira-story-text" aria-expanded="false"></button>
+        </div>
+
+        <dialog class="fira-popup" data-popup aria-labelledby="fira-popup-title" aria-describedby="fira-popup-copy">
+          <div class="fira-popup-card">
+            <p class="eyebrow" data-popup-step></p>
+            <h3 id="fira-popup-title" data-popup-title></h3>
+            <p id="fira-popup-copy" data-popup-copy></p>
+            <button class="button button-dark fira-popup-continue" type="button" data-popup-continue></button>
+          </div>
+        </dialog>
+
+        <div class="fira-ending" data-ending hidden tabindex="-1" role="status" aria-live="polite">
+          <p class="eyebrow" data-ending-kicker></p>
+          <h3 data-ending-title></h3>
+          <p data-ending-copy></p>
+          <p class="fira-ending-score"><span data-ending-score-label></span> <strong data-ending-score></strong></p>
+          <div class="fira-ending-actions">
+            <a class="button button-dark" data-github-link target="_blank" rel="noreferrer"></a>
+            <button class="fira-text-toggle" type="button" data-play-again></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="about-cta">
       <div class="shell about-cta-inner">
         <p class="eyebrow">MY PROJECTS</p>
@@ -134,5 +212,6 @@
       </a>
     </div>
   </footer>
+  <script type="module" src="js/about-game/game.js"></script>
 </body>
 </html>

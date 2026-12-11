@@ -1,0 +1,436 @@
+.fira-story {
+  padding: 82px 0 90px;
+}
+
+.fira-story-heading {
+  align-items: flex-end;
+}
+
+.fira-story-intro {
+  max-width: 380px;
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.7;
+}
+
+.fira-game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.fira-game-play,
+.fira-story-text,
+.fira-ending {
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid var(--line);
+  background: var(--white);
+  box-shadow: 0 12px 30px var(--shadow);
+}
+
+.fira-game-hud {
+  display: grid;
+  grid-template-columns: minmax(110px, auto) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.fira-score {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--brand);
+  font-size: .73rem;
+  font-weight: 700;
+}
+
+.fira-score strong {
+  color: var(--ink);
+  font-size: 1.35rem;
+}
+
+.fira-progress {
+  display: grid;
+  gap: 7px;
+}
+
+.fira-progress-copy {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: .62rem;
+  font-weight: 700;
+}
+
+.fira-progress-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--line);
+}
+
+.fira-progress-track > span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width .35s ease;
+}
+
+.fira-stage {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 18% 78%, var(--accent-glow), transparent 34%),
+    linear-gradient(180deg, var(--paper), var(--band));
+  outline-offset: 4px;
+  touch-action: manipulation;
+}
+
+.fira-stage::before,
+.fira-stage::after {
+  position: absolute;
+  right: -5%;
+  bottom: 42px;
+  left: -5%;
+  height: 1px;
+  background: var(--orbit-line);
+  content: "";
+}
+
+.fira-stage::after {
+  bottom: 37px;
+  opacity: .45;
+}
+
+.fira-path {
+  position: absolute;
+  right: 3%;
+  bottom: 39px;
+  left: 3%;
+  height: 10px;
+  border: 1px solid var(--orbit-line);
+  border-radius: 99px;
+  background: repeating-linear-gradient(90deg, var(--accent-soft) 0 12px, transparent 12px 19px);
+  opacity: .8;
+}
+
+.fira-checkpoints,
+.fira-fish-layer {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fira-checkpoint {
+  position: absolute;
+  bottom: 43px;
+  left: var(--point);
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  width: 86px;
+  color: var(--muted);
+  font-size: .61rem;
+  line-height: 1.2;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.fira-checkpoint-marker {
+  position: relative;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  box-shadow: 0 2px 8px var(--shadow);
+  font-size: .65rem;
+  font-weight: 700;
+}
+
+.fira-checkpoint-title {
+  max-width: 100%;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: var(--white);
+}
+
+.fira-fish {
+  position: absolute;
+  bottom: 77px;
+  left: var(--point);
+  font-size: 1.25rem;
+  filter: drop-shadow(0 2px 2px var(--shadow));
+  transform: translateX(-50%);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.fira-fish.is-collected {
+  opacity: 0;
+  transform: translate(-50%, -15px) scale(.5);
+}
+
+.fira-cat {
+  position: absolute;
+  z-index: 2;
+  bottom: 34px;
+  left: 4%;
+  display: block;
+  font-size: 2rem;
+  line-height: 1;
+  filter: drop-shadow(0 3px 2px var(--shadow));
+  transform: translateX(-50%);
+  will-change: left;
+}
+
+.fira-cat.is-moving {
+  animation: fira-step .2s ease-in-out infinite alternate;
+}
+
+@keyframes fira-step {
+  to { translate: 0 -3px; }
+}
+
+.fira-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.fira-control,
+.fira-text-toggle {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+  font: 700 .8rem var(--sans);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.fira-control:hover,
+.fira-text-toggle:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 6px 16px var(--shadow);
+}
+
+.fira-control:active,
+.fira-text-toggle:active {
+  transform: scale(.98);
+}
+
+.fira-control {
+  min-width: 142px;
+  border-radius: 99px;
+}
+
+.fira-instructions {
+  max-width: 620px;
+  margin: 14px auto 0;
+  color: var(--muted);
+  font-size: .73rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.fira-story-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.fira-text-toggle {
+  border-radius: 99px;
+  background: transparent;
+}
+
+.fira-story-text h3,
+.fira-ending h3 {
+  margin-bottom: 10px;
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.fira-story-text > p,
+.fira-ending > p {
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.fira-story-text ol {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding-left: 22px;
+}
+
+.fira-story-text li {
+  padding-left: 6px;
+}
+
+.fira-story-text h4 {
+  margin: 0 0 4px;
+  color: var(--brand);
+  font-size: .9rem;
+}
+
+.fira-story-text li p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.55;
+}
+
+.fira-popup {
+  width: min(440px, calc(100% - 32px));
+  padding: 0;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: 0 20px 70px #0005;
+}
+
+.fira-popup::backdrop {
+  background: #10192399;
+  backdrop-filter: blur(3px);
+}
+
+.fira-popup-card {
+  padding: clamp(24px, 6vw, 38px);
+}
+
+.fira-popup-card .eyebrow {
+  margin-bottom: 10px;
+  font-size: .62rem;
+}
+
+.fira-popup-card h3 {
+  margin-bottom: 12px;
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.fira-popup-card > p:not(.eyebrow) {
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.7;
+}
+
+.fira-popup-continue {
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.fira-ending {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.fira-ending .eyebrow {
+  margin-bottom: 8px;
+}
+
+.fira-ending h3 {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.fira-ending-score {
+  color: var(--brand) !important;
+  font-weight: 700;
+}
+
+.fira-ending-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.fira-ending-actions .button {
+  min-height: 44px;
+}
+
+.fira-ending-actions .fira-text-toggle {
+  background: var(--paper);
+}
+
+.fira-story [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .fira-story {
+    padding: 64px 0 70px;
+  }
+
+  .fira-story-heading {
+    align-items: flex-start;
+  }
+
+  .fira-game-play,
+  .fira-story-text,
+  .fira-ending {
+    padding: 16px;
+  }
+
+  .fira-game-hud {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .fira-stage {
+    height: 190px;
+  }
+
+  .fira-checkpoint {
+    width: 36px;
+  }
+
+  .fira-checkpoint-title {
+    display: none;
+  }
+
+  .fira-control {
+    min-width: 0;
+    flex: 1;
+    padding-inline: 8px;
+  }
+
+  .fira-instructions {
+    font-size: .68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fira-story *,
+  .fira-story *::before,
+  .fira-story *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
