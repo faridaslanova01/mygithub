@@ -7,3 +7,6 @@ This repository contains the source code for my personal portfolio website, deve
 ## Live Demo
 You can view the live website hosted on GitHub Pages:
 [https://faridaslanova01.github.io/mygithub](https://faridaslanova01.github.io/mygithub)
+
+## Repository
+[https://github.com/faridaslanova01/mygithub](https://github.com/faridaslanova01/mygithub)
